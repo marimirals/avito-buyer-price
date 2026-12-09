@@ -1,0 +1,22 @@
+# данные и ответы не публикуем: переписки нельзя класть в репозиторий
+data/
+*.csv
+*.zip
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# модели и артефакты обучения
+models/
+catboost_info/
+*.cbm
+
+# системное
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
