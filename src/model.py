@@ -57,9 +57,10 @@ def choose_thresholds(df, top, grid=np.arange(0.05, 0.95, 0.025)):
     thresholds = {}
     for v in VERTICALS:
         part = df[df['vertical'] == v]
-        scores = {}
+        scores = []
         for t in grid:
             preds = predict(part, top, {v: t})
-            scores[round(t, 3)] = f1_exact(part['target'].tolist(), preds)
-        thresholds[v] = max(scores, key=scores.get)
+            scores.append(f1_exact(part['target'].tolist(), preds))
+        smoothed = np.convolve(scores, np.ones(5) / 5, mode='same')
+        thresholds[v] = round(float(grid[np.argmax(smoothed)]), 3)
     return thresholds

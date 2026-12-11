@@ -67,6 +67,7 @@ def dialog_rows(row):
             'chat_id': row['chat_id'],
             'vertical': row['vertical'],
             'text': c['text'],
+            'kind': c['kind'],
             'value': c['value'],
             'log_value': math.log10(c['value'] + 1),
             'n_digits': sum(ch.isdigit() for ch in c['num']),
@@ -108,7 +109,7 @@ def build(df):
     return table
 
 
-CAT = ['vertical', 'mult']
+CAT = ['vertical', 'mult', 'kind']
 NUMERIC = ['log_value', 'n_digits', 'has_currency', 'has_decimal', 'has_groups', 'dot_after',
            'msg_idx', 'msg_from_end', 'n_msgs', 'n_cands', 'value_rank', 'is_max', 'ratio_to_max',
            'n_same_value', 'is_trap', 'has_cue', 'unit_after', 'seller_same_value',
