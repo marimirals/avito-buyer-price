@@ -6,6 +6,7 @@ CURW = r'(?:руб(?:лей|ля|\.)?|р\.?|долларов|usd|евро|тен
 CAND = re.compile(rf'(?<![\d:])({NUM})((?:\s?{MULT})?(?:\s?{CURW})?(?![а-яёa-z\d]))?(\s?[₽$€])?', re.I)
 
 EMOJI = re.compile(r'\\u[0-9A-Fa-f]{4}')
+DATE = re.compile(r'(?<!\d)\d{1,2}\.\d{1,2}\.\d{2,4}(?!\d)')
 
 MULT_VALUE = [(re.compile(r'(?i)млн|лям|мил'), 1e6), (re.compile(r'(?i)т|к|k'), 1e3)]
 
@@ -36,11 +37,18 @@ def candidates(text):
     return out
 
 
+def blank(m):
+    return ' ' * len(m.group())
+
+
 def dialog_candidates(buyer_texts):
     out = []
     for i, text in enumerate(buyer_texts):
-        masked = EMOJI.sub(lambda m: ' ' * len(m.group()), text)
+        masked = EMOJI.sub(blank, text)
+        masked = DATE.sub(blank, masked)
         for c in candidates(masked) + extra_candidates(masked):
+            if sum(ch.isdigit() for ch in c['text']) >= 10:
+                continue
             c['text'] = text[c['start']:c['start'] + len(c['text'])]
             c['msg'] = i
             c['before'] = text[max(0, c['start'] - 40):c['start']]
